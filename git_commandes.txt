@@ -1,0 +1,89 @@
+========================================
+GIT - COMMANDES ESSENTIELLES
+========================================
+
+--- CONFIGURATION ---
+git config --global user.name "Nom"      -> Définir son nom
+git config --global user.email "mail"    -> Définir son email
+git config --list                        -> Voir la config actuelle
+
+--- DÉMARRER ---
+git init                                 -> Initialiser un dépôt local
+git clone <url>                          -> Cloner un dépôt distant
+git clone <url> <dossier>                -> Cloner dans un dossier précis
+
+--- ÉTAT & INSPECTION ---
+git status                               -> Voir l'état des fichiers (modifiés, stagés...)
+git log                                  -> Historique des commits
+git log --oneline                        -> Historique condensé (1 ligne/commit)
+git log --graph --oneline --all          -> Historique visuel avec branches
+git diff                                 -> Différences non stagées
+git diff --staged                        -> Différences stagées (prêtes à commit)
+git show <commit>                        -> Détail d'un commit précis
+git blame <fichier>                      -> Qui a modifié chaque ligne
+
+--- STAGING & COMMIT ---
+git add <fichier>                        -> Stager un fichier
+git add .                                -> Stager tous les fichiers modifiés
+git add -p                               -> Stager morceau par morceau (interactif)
+git commit -m "message"                  -> Commiter avec un message
+git commit -am "message"                 -> Add + commit des fichiers déjà suivis
+git commit --amend                       -> Modifier le dernier commit (message ou contenu)
+
+--- BRANCHES ---
+git branch                               -> Lister les branches locales
+git branch -a                            -> Lister toutes les branches (locales + distantes)
+git branch <nom>                         -> Créer une branche
+git checkout <nom>                       -> Changer de branche
+git checkout -b <nom>                    -> Créer + basculer sur une branche
+git switch <nom>                         -> Changer de branche (syntaxe moderne)
+git switch -c <nom>                      -> Créer + basculer (syntaxe moderne)
+git branch -d <nom>                      -> Supprimer une branche (fusionnée)
+git branch -D <nom>                      -> Forcer la suppression d'une branche
+git branch -m <nouveau_nom>              -> Renommer la branche courante
+
+--- FUSION & REBASE ---
+git merge <branche>                      -> Fusionner une branche dans la courante
+git merge --abort                        -> Annuler un merge en conflit
+git rebase <branche>                     -> Rejouer ses commits sur une autre branche
+git rebase -i HEAD~3                     -> Rebase interactif (squash, réordonner, éditer)
+git rebase --abort                       -> Annuler un rebase en cours
+git cherry-pick <commit>                 -> Appliquer un commit précis sur la branche courante
+
+--- DISTANT (REMOTE) ---
+git remote -v                            -> Lister les dépôts distants
+git remote add origin <url>              -> Ajouter un dépôt distant
+git remote set-url origin <url>          -> Changer l'URL du remote
+git fetch                                -> Récupérer les infos distantes (sans fusion)
+git pull                                 -> Fetch + merge de la branche distante
+git pull --rebase                        -> Fetch + rebase (historique plus propre)
+git push                                 -> Envoyer ses commits
+git push -u origin <branche>             -> Push + lier la branche locale à la distante
+git push --force-with-lease              -> Force push "sécurisé" (après rebase)
+
+--- ANNULER / RÉPARER ---
+git restore <fichier>                    -> Annuler les modifs non stagées d'un fichier
+git restore --staged <fichier>           -> Retirer un fichier du staging
+git reset HEAD~1                         -> Annuler le dernier commit (garde les modifs)
+git reset --soft HEAD~1                  -> Annuler le commit, modifs restent stagées
+git reset --hard HEAD~1                  -> Annuler le commit ET les modifs (danger)
+git revert <commit>                      -> Créer un commit inverse (sûr sur du partagé)
+git clean -fd                            -> Supprimer les fichiers non suivis (danger)
+
+--- STASH (mise de côté) ---
+git stash                                -> Mettre de côté les modifs en cours
+git stash list                           -> Lister les stashs
+git stash pop                            -> Réappliquer le dernier stash et le supprimer
+git stash apply                          -> Réappliquer sans supprimer
+git stash drop                           -> Supprimer un stash
+
+--- TAGS ---
+git tag                                  -> Lister les tags
+git tag v1.0.0                           -> Créer un tag léger
+git tag -a v1.0.0 -m "msg"               -> Créer un tag annoté
+git push origin --tags                   -> Pousser les tags
+
+--- DIVERS UTILES ---
+git reflog                               -> Historique de TOUTES les actions (récupération)
+git bisect start                         -> Recherche dichotomique d'un bug
+.gitignore                               -> Fichier listant ce que git doit ignorer

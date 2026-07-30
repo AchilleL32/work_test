@@ -1,0 +1,123 @@
+========================================
+TERMINAL - NAVIGATION & COMMANDES DE BASE
+========================================
+(Commandes Linux/macOS ; la plupart marchent dans Git Bash sous Windows)
+
+--- SAVOIR OÙ ON EST ---
+pwd                                      -> Afficher le dossier courant (chemin complet)
+whoami                                   -> Afficher l'utilisateur courant
+hostname                                 -> Nom de la machine
+
+--- SE DÉPLACER (cd) ---
+cd dossier                               -> Entrer dans un dossier
+cd ..                                    -> Remonter d'un niveau
+cd ../..                                 -> Remonter de deux niveaux
+cd ~                                     -> Aller dans son dossier personnel (home)
+cd /                                     -> Aller à la racine
+cd -                                     -> Revenir au dossier précédent
+cd /chemin/absolu                        -> Aller à un chemin absolu (commence par /)
+cd chemin/relatif                        -> Chemin relatif au dossier courant
+
+--- LISTER (ls) ---
+ls                                       -> Lister le contenu du dossier
+ls -l                                    -> Liste détaillée (droits, taille, date)
+ls -a                                    -> Inclure les fichiers cachés (.fichier)
+ls -la                                   -> Détail + cachés (combo classique)
+ls -lh                                   -> Tailles lisibles (Ko, Mo, Go)
+ls -lt                                   -> Trier par date (plus récent d'abord)
+ls -R                                    -> Lister récursivement (sous-dossiers)
+tree                                     -> Arborescence visuelle (si installé)
+
+--- CRÉER / SUPPRIMER ---
+mkdir dossier                            -> Créer un dossier
+mkdir -p a/b/c                           -> Créer une arborescence complète
+touch fichier.txt                        -> Créer un fichier vide (ou maj sa date)
+rm fichier.txt                           -> Supprimer un fichier
+rm -r dossier                            -> Supprimer un dossier et son contenu
+rm -rf dossier                           -> Idem sans confirmation (DANGER)
+rmdir dossier                            -> Supprimer un dossier vide
+
+--- COPIER / DÉPLACER / RENOMMER ---
+cp source.txt dest.txt                   -> Copier un fichier
+cp -r dossier1 dossier2                  -> Copier un dossier entier
+mv fichier.txt dossier/                  -> Déplacer un fichier
+mv ancien.txt nouveau.txt                -> Renommer un fichier
+mv dossier1 dossier2                     -> Déplacer/renommer un dossier
+
+--- LIRE UN FICHIER ---
+cat fichier.txt                          -> Afficher tout le contenu
+less fichier.txt                         -> Lire page par page (q pour quitter)
+head fichier.txt                         -> Les 10 premières lignes
+head -n 20 fichier.txt                   -> Les 20 premières lignes
+tail fichier.txt                         -> Les 10 dernières lignes
+tail -f fichier.log                      -> Suivre un fichier en direct (logs)
+wc -l fichier.txt                        -> Compter les lignes
+
+--- CHERCHER ---
+find . -name "*.py"                      -> Trouver des fichiers par nom (récursif)
+find . -type d -name "test*"             -> Trouver des dossiers
+grep "mot" fichier.txt                   -> Chercher un mot dans un fichier
+grep -r "mot" .                          -> Chercher dans tous les fichiers (récursif)
+grep -i "mot" fichier.txt                -> Recherche insensible à la casse
+grep -n "mot" fichier.txt                -> Afficher les numéros de ligne
+which python                             -> Où se trouve une commande
+history                                  -> Historique des commandes tapées
+history | grep git                       -> Chercher dans l'historique
+
+--- REDIRECTIONS & PIPES ---
+commande > fichier.txt                   -> Rediriger la sortie (écrase)
+commande >> fichier.txt                  -> Rediriger la sortie (ajoute à la fin)
+commande1 | commande2                    -> Envoyer la sortie de 1 vers 2 (pipe)
+ls -l | grep ".txt"                      -> Exemple : filtrer un listing
+commande 2> erreurs.txt                  -> Rediriger les erreurs
+
+--- DROITS & PERMISSIONS ---
+chmod +x script.sh                       -> Rendre un fichier exécutable
+chmod 755 fichier                        -> Définir les droits (rwxr-xr-x)
+chown user:groupe fichier                -> Changer le propriétaire
+sudo commande                            -> Exécuter en administrateur
+
+--- PROCESSUS & SYSTÈME ---
+ps aux                                   -> Lister les processus en cours
+top (ou htop)                            -> Moniteur des processus en temps réel
+kill <PID>                               -> Arrêter un processus par son ID
+kill -9 <PID>                            -> Forcer l'arrêt (dernier recours)
+Ctrl + C                                 -> Interrompre la commande en cours
+Ctrl + Z                                 -> Suspendre la commande (bg pour reprendre en fond)
+commande &                               -> Lancer en arrière-plan
+df -h                                    -> Espace disque disponible
+du -sh dossier                           -> Taille d'un dossier
+free -h                                  -> Mémoire RAM utilisée (Linux)
+
+--- RÉSEAU ---
+ping google.com                          -> Tester la connexion
+curl <url>                               -> Récupérer le contenu d'une URL
+wget <url>                               -> Télécharger un fichier
+ssh user@serveur                         -> Se connecter à un serveur distant
+scp fichier user@serveur:/chemin/        -> Copier un fichier vers un serveur
+
+--- ARCHIVES ---
+tar -czvf archive.tar.gz dossier/        -> Compresser en .tar.gz
+tar -xzvf archive.tar.gz                 -> Décompresser un .tar.gz
+zip -r archive.zip dossier/              -> Compresser en .zip
+unzip archive.zip                        -> Décompresser un .zip
+
+--- RACCOURCIS CLAVIER INDISPENSABLES ---
+Tab                                      -> Autocomplétion (fichiers, commandes)
+Tab Tab                                  -> Afficher toutes les possibilités
+Flèche haut / bas                        -> Naviguer dans l'historique
+Ctrl + R                                 -> Recherche dans l'historique
+Ctrl + A                                 -> Aller en début de ligne
+Ctrl + E                                 -> Aller en fin de ligne
+Ctrl + U                                 -> Effacer la ligne
+Ctrl + L (ou clear)                      -> Nettoyer l'écran
+Ctrl + D                                 -> Fermer le terminal / fin d'entrée
+!!                                       -> Répéter la dernière commande
+sudo !!                                  -> Répéter la dernière commande en sudo
+
+--- AIDE ---
+man commande                             -> Manuel d'une commande (q pour quitter)
+commande --help                          -> Aide rapide
+alias ll='ls -la'                        -> Créer un raccourci de commande
+echo $PATH                               -> Afficher la variable PATH
+export VAR=valeur                        -> Définir une variable d'environnement

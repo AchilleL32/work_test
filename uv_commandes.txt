@@ -1,0 +1,72 @@
+========================================
+UV - GESTION PYTHON, VENV & PAQUETS
+========================================
+(uv = outil ultra-rapide qui remplace pip, virtualenv, pip-tools, pyenv...)
+
+--- INSTALLATION ---
+curl -LsSf https://astral.sh/uv/install.sh | sh
+                                         -> Installer uv (Linux/macOS)
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+                                         -> Installer uv (Windows)
+uv self update                           -> Mettre à jour uv
+
+--- PROJET (mode recommandé) ---
+uv init                                  -> Initialiser un projet (pyproject.toml)
+uv init mon-projet                       -> Créer un nouveau projet dans un dossier
+uv add requests                          -> Ajouter une dépendance
+uv add pandas numpy                      -> Ajouter plusieurs dépendances
+uv add --dev pytest                      -> Ajouter une dépendance de dev
+uv add "django>=4.2"                     -> Ajouter avec contrainte de version
+uv remove requests                       -> Retirer une dépendance
+uv sync                                  -> Installer/synchroniser l'env depuis le lock
+uv lock                                  -> (Re)générer uv.lock
+uv lock --upgrade                        -> Mettre à jour toutes les dépendances
+uv run python script.py                  -> Exécuter dans l'env du projet (auto-sync)
+uv run pytest                            -> Lancer un outil de l'env
+uv tree                                  -> Arbre des dépendances
+
+--- ENVIRONNEMENTS VIRTUELS (venv) ---
+uv venv                                  -> Créer un venv (.venv) dans le dossier
+uv venv --python 3.12                    -> Créer un venv avec une version précise
+source .venv/bin/activate                -> Activer le venv (Linux/macOS)
+.venv\Scripts\activate                   -> Activer le venv (Windows)
+deactivate                               -> Désactiver le venv
+
+--- INTERFACE PIP (uv pip) ---
+uv pip install requests                  -> Installer un paquet dans le venv actif
+uv pip install -r requirements.txt       -> Installer depuis un requirements
+uv pip install -e .                      -> Installer le projet en mode éditable
+uv pip uninstall requests                -> Désinstaller un paquet
+uv pip list                              -> Lister les paquets installés
+uv pip freeze                            -> Sortie type requirements.txt
+uv pip freeze > requirements.txt         -> Exporter les dépendances
+uv pip compile requirements.in -o requirements.txt
+                                         -> Verrouiller les versions (pip-tools)
+
+--- VERSIONS DE PYTHON ---
+uv python list                           -> Lister les Python dispo/installés
+uv python install 3.12                   -> Installer une version de Python
+uv python pin 3.12                       -> Épingler la version pour le projet
+                                            (crée .python-version)
+
+--- OUTILS GLOBAUX (remplace pipx) ---
+uv tool install ruff                     -> Installer un outil CLI globalement
+uv tool list                             -> Lister les outils installés
+uv tool upgrade ruff                     -> Mettre à jour un outil
+uvx ruff check .                         -> Exécuter un outil sans l'installer
+uvx black .                              -> Idem avec black
+
+--- SCRIPTS AUTONOMES ---
+uv run script.py                         -> Exécuter un script
+uv add --script script.py requests       -> Déclarer une dépendance inline dans le script
+uv run --with pandas script.py           -> Exécuter avec une dépendance ponctuelle
+
+--- CACHE & MAINTENANCE ---
+uv cache clean                           -> Vider le cache
+uv cache dir                             -> Afficher le dossier de cache
+
+--- FICHIERS CLÉS ---
+pyproject.toml                           -> Déclaration du projet + dépendances
+uv.lock                                  -> Versions exactes verrouillées (à commiter)
+.python-version                          -> Version de Python épinglée
+.venv/                                   -> L'environnement virtuel (à gitignorer)

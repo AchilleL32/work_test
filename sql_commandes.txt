@@ -1,0 +1,114 @@
+========================================
+SQL - COMMANDES ESSENTIELLES
+========================================
+
+--- LECTURE (SELECT) ---
+SELECT * FROM table;                     -> Tout sélectionner
+SELECT col1, col2 FROM table;            -> Colonnes précises
+SELECT DISTINCT col FROM table;          -> Valeurs uniques
+SELECT col AS alias FROM table;          -> Renommer une colonne
+SELECT * FROM table LIMIT 10;            -> Limiter le nombre de lignes
+SELECT * FROM table LIMIT 10 OFFSET 20;  -> Pagination (sauter 20 lignes)
+
+--- FILTRAGE (WHERE) ---
+WHERE col = 'valeur'                     -> Égalité
+WHERE col <> 'valeur'                    -> Différent (aussi !=)
+WHERE col > 100                          -> Comparaison (>, <, >=, <=)
+WHERE col BETWEEN 10 AND 20              -> Intervalle inclusif
+WHERE col IN ('a', 'b', 'c')             -> Dans une liste
+WHERE col LIKE 'Dup%'                    -> Motif (% = plusieurs car., _ = un car.)
+WHERE col IS NULL                        -> Valeur nulle
+WHERE col IS NOT NULL                    -> Valeur non nulle
+WHERE cond1 AND cond2                    -> Et logique
+WHERE cond1 OR cond2                     -> Ou logique
+WHERE NOT cond                           -> Négation
+
+--- TRI & GROUPEMENT ---
+ORDER BY col ASC                         -> Tri croissant (défaut)
+ORDER BY col DESC                        -> Tri décroissant
+GROUP BY col                             -> Grouper les lignes
+HAVING COUNT(*) > 5                      -> Filtrer APRÈS groupement
+
+--- AGRÉGATION ---
+COUNT(*)                                 -> Nombre de lignes
+COUNT(DISTINCT col)                      -> Nombre de valeurs uniques
+SUM(col)                                 -> Somme
+AVG(col)                                 -> Moyenne
+MIN(col) / MAX(col)                      -> Minimum / Maximum
+
+--- JOINTURES ---
+INNER JOIN t2 ON t1.id = t2.t1_id        -> Lignes présentes des deux côtés
+LEFT JOIN t2 ON t1.id = t2.t1_id         -> Tout t1 + correspondances t2 (NULL sinon)
+RIGHT JOIN t2 ON t1.id = t2.t1_id        -> Tout t2 + correspondances t1
+FULL OUTER JOIN t2 ON ...                -> Tout des deux côtés
+CROSS JOIN t2                            -> Produit cartésien
+Self join: FROM emp a JOIN emp b ON a.manager_id = b.id
+                                         -> Joindre une table à elle-même
+
+--- ÉCRITURE (INSERT / UPDATE / DELETE) ---
+INSERT INTO table (col1, col2) VALUES (v1, v2);
+                                         -> Insérer une ligne
+INSERT INTO table VALUES (v1, v2), (v3, v4);
+                                         -> Insérer plusieurs lignes
+INSERT INTO t2 SELECT * FROM t1;         -> Insérer depuis un SELECT
+UPDATE table SET col = val WHERE cond;   -> Modifier (TOUJOURS mettre un WHERE !)
+DELETE FROM table WHERE cond;            -> Supprimer (TOUJOURS mettre un WHERE !)
+TRUNCATE TABLE table;                    -> Vider la table (rapide, irréversible)
+
+--- STRUCTURE (DDL) ---
+CREATE TABLE t (
+  id INT PRIMARY KEY,
+  nom VARCHAR(100) NOT NULL,
+  prix DECIMAL(10,2) DEFAULT 0,
+  cat_id INT REFERENCES categories(id)
+);                                       -> Créer une table
+ALTER TABLE t ADD COLUMN email VARCHAR(255);
+                                         -> Ajouter une colonne
+ALTER TABLE t DROP COLUMN email;         -> Supprimer une colonne
+ALTER TABLE t RENAME TO t2;              -> Renommer une table
+DROP TABLE t;                            -> Supprimer une table
+CREATE INDEX idx_nom ON t(nom);          -> Créer un index (accélère les recherches)
+DROP INDEX idx_nom;                      -> Supprimer un index
+CREATE VIEW v AS SELECT ...;             -> Créer une vue
+
+--- CONTRAINTES ---
+PRIMARY KEY                              -> Identifiant unique de la ligne
+FOREIGN KEY ... REFERENCES ...           -> Clé étrangère (lien entre tables)
+UNIQUE                                   -> Valeurs uniques dans la colonne
+NOT NULL                                 -> Valeur obligatoire
+DEFAULT val                              -> Valeur par défaut
+CHECK (prix > 0)                         -> Condition de validité
+
+--- SOUS-REQUÊTES & CTE ---
+WHERE col IN (SELECT ...)                -> Sous-requête dans un filtre
+WHERE EXISTS (SELECT 1 FROM ...)         -> Test d'existence
+WITH cte AS (SELECT ...) SELECT * FROM cte;
+                                         -> CTE : requête nommée réutilisable
+UNION / UNION ALL                        -> Combiner des résultats (ALL garde les doublons)
+INTERSECT                                -> Lignes communes
+EXCEPT                                   -> Lignes du 1er absent du 2e
+
+--- FONCTIONS COURANTES ---
+UPPER(col) / LOWER(col)                  -> Majuscules / minuscules
+LENGTH(col)                              -> Longueur d'une chaîne
+CONCAT(a, b) ou a || b                   -> Concaténation
+SUBSTRING(col, 1, 3)                     -> Extraire une sous-chaîne
+TRIM(col)                                -> Retirer les espaces
+ROUND(col, 2)                            -> Arrondir
+COALESCE(col, 'défaut')                  -> Première valeur non NULL
+CAST(col AS INT)                         -> Conversion de type
+NOW() / CURRENT_DATE                     -> Date/heure actuelle
+CASE WHEN cond THEN x ELSE y END         -> Condition si/sinon dans une requête
+
+--- FONCTIONS FENÊTRE (window functions) ---
+ROW_NUMBER() OVER (ORDER BY col)         -> Numéro de ligne
+RANK() OVER (PARTITION BY g ORDER BY c)  -> Rang par groupe (avec ex-aequo)
+DENSE_RANK() OVER (...)                  -> Rang sans "trous"
+SUM(col) OVER (PARTITION BY g)           -> Somme par groupe sans regrouper
+LAG(col) OVER (ORDER BY date)            -> Valeur de la ligne précédente
+LEAD(col) OVER (ORDER BY date)           -> Valeur de la ligne suivante
+
+--- TRANSACTIONS ---
+BEGIN; (ou START TRANSACTION;)           -> Débuter une transaction
+COMMIT;                                  -> Valider les changements
+ROLLBACK;                                -> Annuler tout depuis le BEGIN

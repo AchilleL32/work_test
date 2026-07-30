@@ -1,0 +1,64 @@
+========================================
+BITBUCKET - ESSENTIELS
+========================================
+(Bitbucket = hébergeur de dépôts Git. On utilise git en ligne de commande,
+mais Bitbucket ajoute son interface web, ses PR et son API)
+
+--- CONNEXION AU DÉPÔT ---
+git clone https://user@bitbucket.org/workspace/repo.git
+                                         -> Cloner en HTTPS
+git clone git@bitbucket.org:workspace/repo.git
+                                         -> Cloner en SSH (recommandé)
+git remote set-url origin git@bitbucket.org:workspace/repo.git
+                                         -> Passer d'HTTPS à SSH
+
+--- AUTHENTIFICATION ---
+App Password (Bitbucket)                 -> Mot de passe d'application pour HTTPS
+                                            (Settings > App passwords)
+ssh-keygen -t ed25519                    -> Générer une clé SSH
+cat ~/.ssh/id_ed25519.pub                -> Afficher la clé publique à copier
+                                            dans Bitbucket (Personal settings > SSH keys)
+ssh -T git@bitbucket.org                 -> Tester la connexion SSH
+
+--- WORKFLOW TYPIQUE (Pull Request) ---
+git checkout -b feature/ma-feature       -> 1. Créer sa branche de travail
+git add . && git commit -m "msg"         -> 2. Commiter ses changements
+git push -u origin feature/ma-feature    -> 3. Pousser la branche sur Bitbucket
+(interface web)                          -> 4. Créer la Pull Request (PR)
+(interface web)                          -> 5. Review, approbation, merge
+git checkout main && git pull            -> 6. Récupérer le main à jour
+git branch -d feature/ma-feature         -> 7. Supprimer la branche locale
+
+--- INTERFACE WEB : À CONNAÎTRE ---
+Pull Requests                            -> Proposer/relire/fusionner du code
+Pipelines                                -> CI/CD intégrée (bitbucket-pipelines.yml)
+Branch permissions                       -> Protéger main (interdire push direct)
+Jira integration                         -> Lier commits/PR aux tickets (ex: "PROJ-123 fix")
+Snippets                                 -> Partager des bouts de code
+Downloads / Tags                         -> Livrables et versions
+
+--- BITBUCKET PIPELINES (CI/CD) ---
+bitbucket-pipelines.yml                  -> Fichier de config à la racine du repo
+Exemple minimal :
+  image: python:3.12
+  pipelines:
+    default:
+      - step:
+          script:
+            - pip install uv
+            - uv sync
+            - uv run pytest
+
+--- CONVENTIONS DE BRANCHES COURANTES ---
+main / master                            -> Branche stable de production
+develop                                  -> Branche d'intégration
+feature/xxx                              -> Nouvelle fonctionnalité
+bugfix/xxx                               -> Correction de bug
+hotfix/xxx                               -> Correctif urgent en prod
+release/x.y.z                            -> Préparation d'une version
+
+--- API REST (exemples curl) ---
+curl -u user:app_password https://api.bitbucket.org/2.0/repositories/{workspace}
+                                         -> Lister les repos d'un workspace
+curl -u user:app_password https://api.bitbucket.org/2.0/repositories/{workspace}/{repo}/pullrequests
+                                         -> Lister les PR d'un repo
